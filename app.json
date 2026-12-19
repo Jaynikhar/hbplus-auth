@@ -1,24 +1,16 @@
 {
   "expo": {
-    "name": "hbplus-auth",
+    "name": "HB Plus Auth",
     "slug": "hbplus-auth",
+    "scheme": "hbplusauth",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
-    },
+    "ios": { "bundleIdentifier": "com.yourname.hbplusauth" },
+    "android": { "package": "com.yourname.hbplusauth" },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "output": "single"
     }
   }
 }
