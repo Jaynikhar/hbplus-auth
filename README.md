@@ -2,9 +2,8 @@
 
 A cross-platform app built with **React Native (Expo)** and **React Native for Web**. One codebase runs on mobile and in the browser. Users sign in with Google, and only emails from the allowed domain (`@hbplus.fit`) get access.
 
-**Live demo:** https://YOUR-SITE.netlify.app
-**Repository:** https://github.com/YOUR_USERNAME/hbplus-auth
-
+**Live demo:** https://https://hbplus-auth-mail.netlify.ap
+**Repository:** https://github.com/Jaynikhar/hbplus-auth/edit/main/README.md
 ---
 
 ## Features
@@ -36,7 +35,7 @@ A cross-platform app built with **React Native (Expo)** and **React Native for W
 
 ```
 hbplus-auth/
-├── App.js
+├── App.jsx
 ├── app.json
 ├── netlify.toml
 ├── firestore.rules
@@ -45,25 +44,25 @@ hbplus-auth/
 ├── README.md
 └── src/
     ├── config/
-    │   ├── constants.js        # allowed domain, roles, messages, colors
-    │   └── firebase.js         # Firebase initialization
+    │   ├── constants.jsx        # allowed domain, roles, messages, colors
+    │   └── firebase.jsx        # Firebase initialization
     ├── context/
-    │   └── AuthContext.js      # auth state, domain check, logout
+    │   └── AuthContext.jsx      # auth state, domain check, logout
     ├── hooks/
-    │   ├── useGoogleSignIn.web.js      # popup login (browser)
-    │   └── useGoogleSignIn.native.js   # expo-auth-session login (mobile)
+    │   ├── useGoogleSignIn.web.jsx      # popup login (browser)
+    │   └── useGoogleSignIn.native.jsx   # expo-auth-session login (mobile)
     ├── services/
-    │   └── userService.js      # Firestore user profile functions
+    │   └── userService.jsx      # Firestore user profile functions
     ├── utils/
-    │   └── validateDomain.js   # domain validation logic
+    │   └── validateDomain.jsx   # domain validation logic
     ├── components/
-    │   ├── PrimaryButton.js
-    │   └── Loader.js
+    │   ├── PrimaryButton.jsx
+    │   └── Loader.jsx
     ├── navigation/
-    │   └── AppNavigator.js     # protected routing
+    │   └── AppNavigator.jsx     # protected routing
     └── screens/
-        ├── LoginScreen.js
-        └── DashboardScreen.js
+        ├── LoginScreen.jsx
+        └── DashboardScreen.jsx
 ```
 
 Expo automatically loads `.web.js` files in the browser and `.native.js` files on Android and iOS. This lets one codebase use the right Google sign-in method on each platform.
@@ -206,4 +205,4 @@ Firebase briefly creates an authentication record for a non-domain Google accoun
 
 ## Author
 
-YOUR NAME
+JAY NIKHAR
