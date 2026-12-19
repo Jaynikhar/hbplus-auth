@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isCompanyUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@hbplus[.]fit');
+    }
+
+    function isAdmin() {
+      return isCompanyUser()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      allow read: if isCompanyUser() && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isCompanyUser()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user';
+
+      allow update: if isCompanyUser()
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role;
+    }
+  }
+}
